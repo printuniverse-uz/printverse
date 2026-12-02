@@ -347,6 +347,12 @@ html,body{margin:0}
 footer{margin-bottom:0}
 html,body{overflow-x:clip}
 body{padding-bottom:0}
+
+/* ── новогодний снег: лёгкий, поверх контента, клики не мешает ── */
+#snow{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+#snow i{position:absolute;top:-12px;display:block;border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(44,141,201,.55);animation:snowfall linear infinite}
+@keyframes snowfall{to{transform:translateY(108vh) translateX(var(--dx,4vw))}}
+@media (prefers-reduced-motion: reduce){#snow{display:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -499,6 +505,7 @@ body{padding-bottom:0}
 }</script>
 </head>
 <body>
+<div id="snow" aria-hidden="true"></div>
 <div class="gridfx" id="gridFX" aria-hidden="true"></div>
 <div id="splash">
   <svg width="150" height="130" viewBox="0 0 120 110" fill="none" aria-hidden="true">
@@ -510,7 +517,7 @@ body{padding-bottom:0}
       <path d="M56.5 25h7l-3.5 5.5z" fill="#103349"/>
       <path class="ext" d="M60 32v3" stroke="#2C8DC9" stroke-width="2" stroke-linecap="round"/>
     </g>
-    <!-- ═══ СЕЗОННАЯ ФИГУРКА ПРЕЛОАДЕРРА (сейчас: тыква на Хэллоуин) ═══
+    <!-- ═══ СЕЗОННАЯ ФИГУРКА ПРЕЛОАДЕРРА (сейчас: ёлка на Новый год) ═══
          Фигурка появляется «печатью» снизу вверх — эффект задаёт clipPath ниже.
          Смена сезона: замените содержимое группы #splashFig. Цвета — только
          фирменные: #103349 (тёмный), #2C8DC9 (акцент), белый. Новую сезонную
@@ -520,18 +527,15 @@ body{padding-bottom:0}
       <clipPath id="pClip"><rect class="preveal" x="0" y="10" width="120" height="100"/></clipPath>
     </defs>
     <g id="splashFig" clip-path="url(#pClip)">
-      <path d="M57 53.5C57 46.5 58.5 43 63.5 40.5L66.5 43.5C62 46.5 61.5 49 61.5 53.5Z" fill="#103349"/>
-      <ellipse cx="40.5" cy="74.5" rx="6.5" ry="15.5" fill="#2C8DC9"/>
-      <ellipse cx="79.5" cy="74.5" rx="6.5" ry="15.5" fill="#2C8DC9"/>
-      <ellipse cx="47.5" cy="73.5" rx="12" ry="19" fill="#2C8DC9"/>
-      <ellipse cx="72.5" cy="73.5" rx="12" ry="19" fill="#2C8DC9"/>
-      <ellipse cx="60" cy="73.5" rx="15.5" ry="22.5" fill="#2C8DC9"/>
-      <polygon points="44.5,65.5 53.5,65.5 49,58.5" fill="#fff"/>
-      <polygon points="66.5,65.5 75.5,65.5 71,58.5" fill="#fff"/>
-      <polygon points="57,71 63,71 60,66" fill="#fff"/>
-      <path d="M43 74.5H77L72 81.5H48Z" fill="#fff"/>
-      <rect x="49" y="74.5" width="4" height="3.6" fill="#2C8DC9"/>
-      <rect x="67" y="74.5" width="4" height="3.6" fill="#2C8DC9"/>
+      <rect x="56.5" y="90" width="7" height="6" fill="#103349"/>
+      <polygon points="36,92 84,92 60,64" fill="#103349"/>
+      <polygon points="42,76 78,76 60,52" fill="#103349"/>
+      <polygon points="48,60 72,60 60,42" fill="#103349"/>
+      <path d="M60 34 L62.3 39.7 L68 42 L62.3 44.3 L60 50 L57.7 44.3 L52 42 L57.7 39.7 Z" fill="#2C8DC9"/>
+      <circle cx="50" cy="84" r="2" fill="#fff"/><circle cx="70" cy="84" r="2" fill="#fff"/>
+      <circle cx="60" cy="72" r="2" fill="#fff"/>
+      <circle cx="54" cy="70" r="2" fill="#fff"/><circle cx="66" cy="70" r="2" fill="#fff"/>
+      <circle cx="60" cy="52" r="2" fill="#fff"/>
     </g>
   </svg>
   <p class="splash-tag" data-i18n="splash.tag">Печатаем сайт…</p>
@@ -750,7 +754,7 @@ body{padding-bottom:0}
       <div class="shop-card">
         <h3 data-i18n="shop.c1t">Для покупателей</h3>
         <p data-i18n="shop.c1d">Готовые напечатанные модельки — фигурки, декор, полезные мелочи — можно просто купить, не разбираясь в файлах и пластиках. Заказы на Uzum доставляют по всему Узбекистану.</p>
-        <a class="btn btn-primary" href="#" style="justify-content:center" data-i18n="shop.c1b">Смотреть на Uzum</a>
+        <a class="btn btn-primary" href="https://uzum.uz/ru/shop/printuniverse" target="_blank" rel="noopener" style="justify-content:center" data-i18n="shop.c1b">Смотреть на Uzum</a>
       </div>
       <div class="shop-card">
         <h3 data-i18n="shop.c2t">Для авторов моделей</h3>
@@ -1569,6 +1573,19 @@ document.querySelectorAll('.langdd-menu button').forEach(b => b.addEventListener
     });
     requestAnimationFrame(loop);
   })();
+})();
+</script>
+<script>
+/* ── лёгкий снег (новогодний) ── */
+(function(){
+  try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
+  const box = document.getElementById('snow'); if(!box) return;
+  for(let i=0;i<36;i++){
+    const f = document.createElement('i');
+    const sz = 3 + Math.random()*4;
+    f.style.cssText = 'left:'+(Math.random()*100).toFixed(1)+'vw;width:'+sz.toFixed(1)+'px;height:'+sz.toFixed(1)+'px;--dx:'+((Math.random()*10-5)|0)+'vw;animation-duration:'+(7+Math.random()*9).toFixed(1)+'s;animation-delay:-'+(Math.random()*16).toFixed(1)+'s;opacity:'+(0.35+Math.random()*0.5).toFixed(2);
+    box.appendChild(f);
+  }
 })();
 </script>
 </body>
